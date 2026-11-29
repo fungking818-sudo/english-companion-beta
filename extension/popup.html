@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Companion v2.0</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="popup-body">
+  <div class="header-top">
+    <div class="brand-group">
+      <img src="./icons/icon48.png" alt="Logo" class="brand-icon">
+      <div>
+        <div class="brand-title">English Companion v2.0</div>
+        <div class="brand-subtitle" id="popup-date-label">Đang tải ngày học...</div>
+      </div>
+    </div>
+    <span class="pill" id="popup-day-pill">--</span>
+  </div>
+
+  <!-- Primary Action: Mở Side Panel (Học Phim) -->
+  <div class="card card-emerald">
+    <button type="button" id="btn-open-sidepanel" class="btn btn-primary btn-block">
+      Mở Side Panel (Học Phim)
+    </button>
+    <div class="spacer-sm">
+      <button type="button" id="btn-open-dashboard" class="btn btn-secondary btn-sm btn-block">
+        Mở Tab lớn
+      </button>
+    </div>
+    <div id="popup-open-feedback" class="feedback-msg hidden"></div>
+  </div>
+
+  <!-- Trạng thái học LVL 1 hôm nay -->
+  <section class="card" aria-labelledby="sec-status-title">
+    <div class="card-header">
+      <h2 class="card-title" id="sec-status-title">Tiến độ hôm nay</h2>
+      <span class="pill pill-emerald" id="popup-saved-steps-pill">Đã lưu: 0/4 bước</span>
+    </div>
+    <div class="status-row">
+      <span>Học Phim LVL 1</span>
+      <span class="pill" id="status-main-badge">Chưa bắt đầu</span>
+    </div>
+    <div class="status-row">
+      <span>Vé bận trong tháng</span>
+      <span class="pill" id="popup-ticket-pill">Vé tháng: 0/4</span>
+    </div>
+  </section>
+
+  <!-- Lượm nhanh cụm hay -->
+  <section class="card" aria-labelledby="sec-capture-title">
+    <div class="card-header">
+      <h2 class="card-title" id="sec-capture-title">Lượm nhanh cụm hay</h2>
+    </div>
+    <div class="form-group">
+      <label for="chill-phrase-input">Cụm / câu thuận mồm</label>
+      <input type="text" id="chill-phrase-input" placeholder="VD: get the hang of it">
+    </div>
+    <div class="form-group">
+      <label for="chill-context-input">Ngữ cảnh / mốc phim (tùy chọn)</label>
+      <input type="text" id="chill-context-input" placeholder="VD: Tập 1 • 04:12">
+    </div>
+    <div class="btn-row">
+      <button type="button" id="btn-save-chill-note" class="btn btn-primary btn-sm">Lưu Note</button>
+      <button type="button" id="btn-popup-youglish" class="btn btn-secondary btn-xs">YouGlish</button>
+      <button type="button" id="btn-popup-cambridge" class="btn btn-secondary btn-xs">Cambridge</button>
+    </div>
+    <div id="popup-note-feedback" class="feedback-msg hidden"></div>
+  </section>
+
+  <!-- Ôn nhanh cụm trước đó -->
+  <section class="card" aria-labelledby="sec-review-title">
+    <div class="card-header">
+      <h2 class="card-title" id="sec-review-title">Cụm đã lưu gần đây</h2>
+      <span class="chunk-meta">Bấm xem ngữ cảnh</span>
+    </div>
+    <div id="yesterday-chunks-list" class="chunk-list">
+      <div class="chunk-meta">Chưa có cụm lưu từ những ngày trước.</div>
+    </div>
+  </section>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

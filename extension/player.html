@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>English Companion · Trình phát</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main class="local-page">
+  <header class="local-header">
+    <a href="dashboard.html" class="local-home"><img src="icons/icon48.png" width="30" height="30" alt="">English Companion Beta</a>
+    <span class="pill" id="local-progress" aria-live="polite"></span>
+  </header>
+  <section class="card local-source" aria-labelledby="local-title">
+    <div class="local-title-actions">
+      <button id="local-change-episode" class="icon-action icon-action-strong" type="button" aria-label="Quay lại trang học" title="Quay lại trang học">←</button>
+      <div class="lesson-identity">
+        <img id="lesson-thumb" class="lesson-thumb" alt="" referrerpolicy="no-referrer" hidden>
+        <div class="lesson-heading">
+          <h1 id="local-title">Trình phát</h1>
+          <div id="player-difficulty"></div>
+        </div>
+      </div>
+      <button id="youtube-reconnect" class="icon-action hidden" type="button" aria-label="Kết nối lại YouTube" title="Kết nối lại YouTube">↻</button>
+    </div>
+    <div id="youtube-source" class="youtube-source hidden">
+      <div id="youtube-choices" class="youtube-choices">
+        <section class="youtube-random-card" aria-labelledby="youtube-random-heading">
+          <h2 id="youtube-random-heading">Tìm tập</h2>
+          <label for="catalog-search">Tìm tên bộ hoặc tập</label>
+          <input id="catalog-search" type="text" placeholder="Ví dụ Gumball">
+          <label for="catalog-series">Bộ phim</label>
+          <select id="catalog-series"><option value="">Tất cả bộ</option></select>
+          <a id="catalog-source" class="catalog-source hidden" target="_blank" rel="noopener noreferrer">Mở nguồn YouTube</a>
+          <fieldset class="catalog-duration">
+            <legend>Khoảng thời lượng <output id="catalog-range" for="catalog-min catalog-max"></output></legend>
+            <div class="duration-rail">
+              <input id="catalog-min" aria-label="Từ số phút" type="range" min="0" max="60" value="0">
+              <input id="catalog-max" aria-label="Đến số phút" type="range" min="0" max="60" value="60">
+            </div>
+          </fieldset>
+          <label for="catalog-episode">Tập phim</label>
+          <select id="catalog-episode"><option value="">Chọn tập</option></select>
+          <div class="btn-row catalog-actions">
+            <button id="catalog-preview" type="button" class="btn btn-primary" disabled>Xem phim</button>
+            <button id="youtube-random" type="button" class="btn btn-primary">🎲 Random tập</button>
+          </div>
+          <p id="catalog-result" role="status"></p>
+        </section>
+        <section class="youtube-link-card" aria-labelledby="youtube-link-heading">
+          <h2 id="youtube-link-heading">Dùng tập của bạn</h2>
+          <label for="youtube-link">Link YouTube</label>
+          <div class="youtube-choice-actions">
+            <input id="youtube-link" type="url" placeholder="https://www.youtube.com/watch?v=…">
+            <button id="youtube-connect" type="button" class="btn btn-secondary">Kết nối tab YouTube</button>
+          </div>
+          <div class="btn-row catalog-save-row">
+            <button id="catalog-save" type="button" class="btn btn-secondary" disabled>Lưu tập vào bộ đang chọn</button>
+          </div>
+          <p id="catalog-save-status" class="local-help" role="status"></p>
+        </section>
+      </div>
+      <p id="youtube-status" class="local-help youtube-status" role="status"></p>
+      <div id="youtube-transcript" class="youtube-transcript">
+        <button id="youtube-captions" type="button" class="btn btn-secondary">Lấy transcript tiếng Anh đang mở</button>
+        <p class="local-help">Bạn cũng có thể nạp Eng-sub .srt bên dưới.</p>
+      </div>
+    </div>
+    <label id="local-video-label" class="local-demo-upload hidden">Video demo<input id="local-file" type="file" accept="video/*"></label>
+    <details id="player-subtitle-files">
+      <summary>Nạp phụ đề .srt</summary>
+      <div class="local-files">
+        <label>Eng-sub (.srt)<input id="local-en" type="file" accept=".srt"></label>
+        <label>Vietsub (.srt, tùy chọn)<input id="local-vi" type="file" accept=".srt"></label>
+      </div>
+    </details>
+    <p id="local-file-status" class="local-help" role="status"></p>
+    <details id="local-groups" class="hidden">
+      <summary>Chia đoạn bằng Gemini · tùy chọn</summary>
+      <div class="local-group-controls">
+        <label>Cụm dòng<select id="local-batch"></select></label>
+        <button id="local-copy-group" type="button" class="btn btn-secondary">Sao chép yêu cầu</button>
+        <label>JSON trả về<textarea id="local-group-json" rows="3"></textarea></label>
+        <button id="local-import-group" type="button" class="btn btn-secondary">Nạp cụm</button>
+        <p id="local-group-status" role="status"></p>
+      </div>
+    </details>
+    <button id="local-start" class="btn btn-primary" type="button">Bắt đầu phiên</button>
+    <p id="local-status" class="local-help" role="status"></p>
+  </section>
+  <div class="local-layout" id="study-layout">
+    <section class="local-video-wrap hidden" id="local-video-wrap" aria-label="Trình phát video">
+      <video id="local-video" controls playsinline preload="metadata"></video>
+    </section>
+    <section id="local-study" class="card local-study hidden" aria-labelledby="local-step-title">
+      <nav id="local-steps" class="local-steps" aria-label="Bước học"></nav>
+      <h2 id="local-step-title"></h2>
+      <div id="local-work"></div>
+      <div id="local-work-status" class="local-help" role="status"></div>
+      <p id="local-watch-hint" class="local-help" role="status"></p>
+      <p id="local-sub-reminder" class="local-help local-sub-reminder" role="status"></p>
+      <div class="btn-row local-step-nav">
+        <button id="local-prev-step" type="button" class="icon-action" aria-label="Bước trước" title="Bước trước">←</button>
+        <button id="local-next-step" type="button" class="btn btn-primary local-advance" disabled>Bước tiếp</button>
+      </div>
+    </section>
+  </div>
+  <section id="local-review" class="card hidden">
+    <h2 id="local-done-title">Đã hoàn thành phiên học</h2>
+    <div class="btn-row">
+      <button id="local-copy-review" class="btn btn-primary" type="button">Sao chép prompt Review</button>
+      <a id="local-open-review" class="btn btn-secondary" href="dashboard.html?view=review">Mở Review AI</a>
+    </div>
+  </section>
+</main>
+<dialog id="local-stop-dialog" class="episode-switch-dialog" aria-labelledby="local-stop-title">
+  <form id="local-stop-form">
+    <h2 id="local-stop-title">Đổi tập đang học</h2>
+    <p>Tiến độ đã lưu của tập này sẽ được giữ lại.</p>
+    <label for="local-stop-reason">Lý do dừng sớm</label>
+    <textarea id="local-stop-reason" rows="2" required minlength="5" autofocus></textarea>
+    <p id="local-stop-status" class="local-help" role="status"></p>
+    <div class="btn-row">
+      <button id="local-stop-cancel" type="button" class="btn btn-secondary">Quay lại</button>
+      <button id="local-stop" type="submit" class="btn btn-primary">Lưu và đổi tập</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="local-submit-dialog" class="episode-switch-dialog" aria-labelledby="local-submit-title">
+  <div>
+    <h2 id="local-submit-title">Còn đoạn chưa điền</h2>
+    <p id="local-submit-summary"></p>
+    <ul id="local-missing-segments" class="local-missing-segments"></ul>
+    <p id="local-submit-status" class="local-help" role="status"></p>
+    <div class="btn-row">
+      <button id="local-return-missing" type="button" class="btn btn-primary">Quay lại đoạn thiếu</button>
+      <button id="local-submit-partial" type="button" class="btn btn-secondary">Vẫn nộp</button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="player.js"></script>
+</body>
+</html>

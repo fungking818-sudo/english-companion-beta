@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "English Companion Beta",
+  "version": "2.0.0",
+  "version_name": "2.0.0 Beta",
+  "description": "English Companion: học phim LVL 1–4, video và phụ đề local, Checkout và Gemini Coach.",
+  "permissions": ["storage", "alarms", "sidePanel"],
+  "optional_permissions": ["scripting"],
+  "optional_host_permissions": ["https://www.youtube.com/*", "https://gemini.google.com/*", "https://animevsub.co.uk/*", "https://animevietsub.zone/*"],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
