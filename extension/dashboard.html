@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Companion · Bàn học phim</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body class="dashboard-body">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-group">
+          <img src="./icons/icon48.png" alt="" class="brand-icon">
+          <h1 class="brand-title">English Companion Beta</h1>
+        </div>
+        <div class="header-pills">
+          <span class="pill" id="hdr-date-pill">----/--/-- • Mốc 05:00</span>
+          <span class="pill" id="hdr-day-pill">--</span>
+          <span class="pill pill-emerald" id="hdr-saved-steps-pill">Đã lưu: 0/4 bước</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="tab-btn active" data-tab="tab-today" aria-controls="tab-today" aria-pressed="true">
+          <span class="tab-ico" aria-hidden="true">🎬</span>
+          <span class="tab-lbl">Học phim</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-review" aria-controls="tab-review" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">✨</span>
+          <span class="tab-lbl">Review AI</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-notes" aria-controls="tab-notes" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">📒</span>
+          <span class="tab-lbl">Sổ lỗi</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-settings" aria-controls="tab-settings" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">⚙️</span>
+          <span class="tab-lbl">Cài đặt</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pending Plan Update Banner -->
+    <div id="pending-plan-banner" class="banner banner-warn hidden">
+      <div>
+        <strong>Có bản Plan chờ xác nhận:</strong>
+        <span id="pending-plan-versions">-- -&gt; --</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-confirm-pending-plan" class="btn btn-primary btn-sm">Áp dụng Plan mới</button>
+        <button type="button" id="btn-dismiss-pending-plan" class="btn btn-secondary btn-sm">Để sau</button>
+      </div>
+    </div>
+
+    <!-- Weekend Banner -->
+    <div id="weekend-banner" class="banner banner-info hidden">
+      <span id="weekend-banner-text"></span>
+      <button type="button" id="btn-toggle-weekend-panel" class="btn btn-secondary btn-sm" aria-controls="weekend-checkout-panel" aria-expanded="false">Checkout T7/CN</button>
+    </div>
+
+    <!-- ==================== TAB 1: HỌC LVL 1 ==================== -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="dashboard-study-column">
+        <!-- Top Card: Link Tập Phim & Thời Lượng -->
+        <div class="card episode-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tập phim hôm nay</h2>
+              <div class="chunk-meta" id="ep-derived-title-display">Chưa chọn tập phim</div>
+            </div>
+            <div class="btn-row">
+              <span class="pill" id="main-task-status-pill">Chưa bắt đầu</span>
+              <span class="pill" id="ep-lock-badge">Chưa khóa</span>
+              <button type="button" id="btn-preview-weekend" class="btn btn-secondary btn-sm" aria-controls="weekend-checkout-panel" aria-expanded="false">Checkout T7/CN</button>
+            </div>
+          </div>
+
+          <div id="active-session-banner" class="banner banner-emerald hidden">
+            <div>
+              <strong>Đang học</strong>
+              <span id="active-session-label">--</span>
+            </div>
+            <button type="button" id="btn-change-episode" class="icon-action" aria-label="Quay lại kho phim" title="Quay lại kho phim" aria-haspopup="dialog">←</button>
+          </div>
+
+          <div id="episode-difficulty"></div>
+          <div class="dashboard-sources">
+            <section class="dashboard-source dashboard-source-random" aria-labelledby="dashboard-random-title">
+              <h3 id="dashboard-random-title">Hoạt hình trọn tập</h3>
+              <button type="button" id="btn-ep-open-youtube" class="btn btn-primary" disabled>Khám phá phim</button>
+            </section>
+          </div>
+          <details class="episode-note hidden" id="episode-quick-note">
+            <summary>📝 Ghi chú</summary>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quick-chill-phrase">Cụm từ / câu ấn tượng</label>
+                <input type="text" id="quick-chill-phrase" placeholder="VD: call it a day">
+              </div>
+              <div class="form-group">
+                <label for="quick-chill-context">Ngữ cảnh / mốc phim (tùy chọn)</label>
+                <input type="text" id="quick-chill-context" placeholder="VD: Tập 1 • 12:40">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-quick-chill-save" class="btn btn-primary btn-sm">Lưu cụm</button>
+            </div>
+            <div id="quick-chill-feedback" class="feedback-msg hidden"></div>
+          </details>
+          <div id="episode-link-source" class="hidden">
+          <div class="form-row-url-dur">
+            <div class="form-group">
+              <label for="ep-url-input">Link tập phim (http/https)</label>
+              <input type="url" id="ep-url-input" placeholder="https://www.youtube.com/watch?v=... hoặc link phim">
+            </div>
+            <div class="form-group">
+              <label for="ep-duration-input">Thời lượng ước tính (phút)</label>
+              <input type="number" id="ep-duration-input" min="1" max="300" value="28">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-ep-start" class="btn btn-primary">Bắt đầu phiên</button>
+            <button type="button" id="btn-ep-open-link" class="btn btn-secondary">Mở phim</button>
+          </div>
+
+          <div class="transparent-note">
+            Extension tự ghi nhận lượt xem khi bạn mở phim từ đây.
+          </div>
+          </div>
+        </div>
+
+        <!-- Wizard Card: Stepper 1 -> 2 -> 3 -> 4 (CHỈ HIỆN ĐÚNG 1 BƯỚC) -->
+        <div class="card" id="lvl1-wizard-card">
+          <div class="card-header">
+            <span class="card-title" id="wizard-step-counter">Bước 1 / 4</span>
+            <span class="pill" id="wizard-autosave-status">Tự lưu cục bộ</span>
+          </div>
+
+          <div class="wizard-stepper" role="tablist" aria-label="4 bước học phim LVL 1">
+            <button type="button" class="step-dot-btn active" id="btn-step-dot-1" data-step="1" role="tab">
+              <span class="step-dot-num">1</span>
+              <span class="step-dot-label">Vietsub</span>
+            </button>
+            <button type="button" class="step-dot-btn" id="btn-step-dot-2" data-step="2" role="tab">
+              <span class="step-dot-num">2</span>
+              <span class="step-dot-label">Eng-sub</span>
+            </button>
+            <button type="button" class="step-dot-btn" id="btn-step-dot-3" data-step="3" role="tab">
+              <span class="step-dot-num">3</span>
+              <span class="step-dot-label">Không sub</span>
+            </button>
+            <button type="button" class="step-dot-btn" id="btn-step-dot-4" data-step="4" role="tab">
+              <span class="step-dot-num">4</span>
+              <span class="step-dot-label">NOTE</span>
+            </button>
+          </div>
+
+          <p id="wizard-watch-status" class="card-desc" role="status"></p>
+          <!-- Step 1: Vietsub -->
+          <div id="lvl1-step-1" class="wizard-step-pane">
+            <div class="wizard-step-title">Bước 1 — Xem trọn tập bằng Vietsub</div>
+            <div class="card-desc">Xem thoải mái để nắm 100% mạch truyện, sắc thái cảm xúc và ngữ cảnh trước khi sang phụ đề Anh.</div>
+          </div>
+
+          <!-- Step 2: Eng-sub -->
+          <div id="lvl1-step-2" class="wizard-step-pane hidden">
+            <div class="wizard-step-title">Bước 2 — Xem trọn tập bằng Eng-sub</div>
+            <div class="card-desc">Vừa nghe vừa đọc phụ đề tiếng Anh để nối âm thanh với mặt chữ tự nhiên.</div>
+            <div class="form-group">
+              <label for="pass2-tool">Công cụ Eng-sub</label>
+              <select id="pass2-tool">
+                <option value="Eng-sub gốc">Eng-sub gốc</option>
+                <option value="Language Reactor">Language Reactor</option>
+                <option value="Substital .srt">Substital .srt</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 3: Không sub -->
+          <div id="lvl1-step-3" class="wizard-step-pane hidden">
+            <div class="wizard-step-title">Bước 3 — Xem trọn tập KHÔNG sub</div>
+            <div class="card-desc">Tắt phụ đề để tai tự bắt âm thanh và nối âm thật trong phim.</div>
+            <div class="form-group">
+              <label for="pass3-comprehension">Tự đánh giá mức hiểu không sub: <strong id="pass3-comprehension-val">70%</strong></label>
+              <input type="range" id="pass3-comprehension" min="0" max="100" step="5" value="70">
+            </div>
+
+            <!-- Optional compact xy:zt listening gap capture -->
+            <details class="collapsible-card" id="step3-error-details">
+              <summary>
+                <span>Ghi nhanh mốc lỗi nghe <code>xy:zt</code> (tùy chọn cho Checkout &amp; Coach)</span>
+                <span class="pill pill-info" id="ep-error-count-pill">0 lỗi</span>
+              </summary>
+              <div class="error-entry-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="err-mmss-input">Mốc (mm:ss)</label>
+                    <input type="text" id="err-mmss-input" placeholder="VD: 04:15">
+                  </div>
+                  <div class="form-group">
+                    <label for="err-type-select">Loại lỗi</label>
+                    <select id="err-type-select">
+                      <option value="elision">elision (nuốt/nối âm)</option>
+                      <option value="slang">slang (lóng/thành ngữ)</option>
+                      <option value="vocab">vocab (từ mới)</option>
+                      <option value="grammar">grammar (ngữ pháp)</option>
+                      <option value="speed">speed (nói nhanh)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="err-heard-input">Bạn nghe ra gì</label>
+                    <input type="text" id="err-heard-input" placeholder="VD: I wanna go home">
+                  </div>
+                  <div class="form-group">
+                    <label for="err-actual-input">Eng-sub thật (nếu đã soi)</label>
+                    <input type="text" id="err-actual-input" placeholder="VD: I want to head home">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="err-note-input">Thắc mắc cho Coach (tùy chọn)</label>
+                  <input type="text" id="err-note-input" placeholder="VD: Cụm này nối âm thế nào?">
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="btn-add-error-row" class="btn btn-primary btn-xs">+ Thêm mốc lỗi</button>
+                </div>
+                <div id="err-form-feedback" class="feedback-msg hidden"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Step 4: NOTE & Done Task -->
+          <div id="lvl1-step-4" class="wizard-step-pane hidden">
+            <div class="wizard-step-title">Bước 4 — NOTE cuối luồng &amp; Done Task</div>
+            <div class="form-group">
+              <label for="ep-note-input">NOTE cuối buổi: hôm nay học được gì, từ/cụm hay, cần sửa gì &amp; ý kiến nâng cấp</label>
+              <textarea id="ep-note-input" rows="4" placeholder="VD: Tập này nghe rõ nối âm 'want to -> wanna'. Cụm hay: 'call it a day'. Cần chú ý âm cuối..."></textarea>
+            </div>
+
+            <details class="collapsible-card" id="step4-error-preview-details">
+              <summary>
+                <span>Danh sách mốc lỗi <code>xy:zt</code> tập này</span>
+                <span class="pill" id="step4-error-count-pill">0 lỗi</span>
+              </summary>
+              <div id="ep-error-table-list" class="error-row-list"></div>
+            </details>
+
+            <div class="btn-row spacer-sm">
+              <button type="button" id="btn-ep-complete" class="btn btn-primary">Done Task (Hoàn thành LVL 1)</button>
+              <button type="button" id="btn-ep-stop-early" class="btn btn-warn">Dừng sớm (STOPPED_EARLY)</button>
+            </div>
+
+            <!-- Required Stop Reason Panel -->
+            <div id="stop-reason-box" class="stop-reason-panel hidden">
+              <div class="card-header" style="margin-bottom: 4px;">
+                <strong>Lý do dừng sớm (bắt buộc &gt;= 5 ký tự)</strong>
+              </div>
+              <div class="form-group">
+                <textarea id="stop-reason-input" placeholder="VD: Bị mệt sau Bước 2, dừng sớm để mai học bù trọn vẹn..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-confirm-stop-early" class="btn btn-danger btn-sm">Xác nhận Dừng sớm</button>
+                <button type="button" id="btn-cancel-stop-early" class="btn btn-secondary btn-sm">Hủy</button>
+              </div>
+              <div id="stop-reason-feedback" class="feedback-msg hidden"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Wizard Stepper Controls -->
+          <div class="wizard-footer">
+            <button type="button" id="btn-step-prev" class="btn btn-secondary btn-sm">◀ Bước trước</button>
+            <button type="button" id="btn-step-next" class="btn btn-primary btn-sm">Bước tiếp ▶</button>
+          </div>
+
+          <div id="main-task-feedback" class="feedback-msg hidden"></div>
+        </div>
+
+        <!-- Post-Done Quick Review Card (shown when today COMPLETED & latestEpisodeRequest exists) -->
+        <div id="post-done-review-card" class="card card-emerald hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Review nhanh với Gemini Coach</h2>
+              <div class="card-desc">Đã hoàn thành LVL 1! Sao chép prompt và dán vào Skill <strong>English Companion Coach</strong> để nhận nhận xét &amp; mẹo nghe.</div>
+            </div>
+            <span class="pill pill-emerald" id="post-done-status-pill">Sẵn sàng</span>
+          </div>
+          <div class="form-group">
+            <div class="chunk-meta">Request ID: <span class="mono-chip" id="post-done-req-id">--</span></div>
+            <div class="chunk-meta spacer-sm">Episode ID: <span class="mono-chip" id="post-done-ep-id">--</span></div>
+            <div class="chunk-meta spacer-sm">Week ID: <span class="mono-chip" id="post-done-week-id">--</span></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-copy-ep-prompt" class="btn btn-primary btn-sm">Sao chép Prompt Review</button>
+            <button type="button" id="btn-open-gemini-chat" class="btn btn-secondary btn-sm">Mở Chat Gemini (Skill Coach)</button>
+            <button type="button" id="btn-fill-gemini-post" class="btn btn-secondary btn-sm">Mở &amp; điền Gemini</button>
+            <button type="button" id="btn-jump-to-import-review" class="btn btn-info btn-sm">Nhập JSON Review →</button>
+          </div>
+          <div id="post-done-feedback" class="feedback-msg hidden"></div>
+        </div>
+
+      </div>
+
+      <!-- Weekend Checkout Panel (Auto-shown Sat/Sun, toggleable anytime) -->
+      <section id="weekend-checkout-panel" class="card weekend-panel dashboard-weekend hidden" aria-labelledby="dashboard-checkout-title" tabindex="-1">
+        <div class="card-header checkout-heading">
+          <h2 class="card-title" id="dashboard-checkout-title">Checkout cuối tuần</h2>
+          <span class="pill pill-info" id="weekend-day-badge">Cuối tuần</span>
+        </div>
+
+        <div class="checkout-switch" role="group" aria-label="Ngày Checkout">
+          <button type="button" id="btn-switch-sat-view" aria-pressed="true">Thứ 7</button>
+          <button type="button" id="btn-switch-sun-view" aria-pressed="false">Chủ nhật</button>
+        </div>
+        <p id="checkout-preview-notice" class="checkout-preview hidden" role="status"></p>
+
+        <details class="checkout-details">
+          <summary>Phim xem lại tuần này</summary>
+          <div id="sat-episodes-list" class="chunk-list"></div>
+          <div id="checkout-video-wrap"></div>
+          <p id="checkout-watch-status" class="card-desc" role="status"></p>
+        </details>
+
+        <!-- Saturday Checkout -->
+        <div id="sat-checkout-section">
+
+          <div class="card-header checkout-quiz-heading">
+            <h3>Trả bài sổ lỗi</h3>
+            <span class="pill" id="sat-quiz-summary-pill">0 / 0 đạt</span>
+          </div>
+          <div id="sat-checkout-quiz-list"></div>
+
+          <details class="checkout-details">
+            <summary>Ghi chú Thứ 7</summary>
+            <textarea id="sat-checkout-notes" rows="2" aria-label="Ghi chú Thứ 7"></textarea>
+          </details>
+          <div class="btn-row">
+            <button type="button" id="btn-save-sat-checkout" class="btn btn-primary">Lưu Checkout Thứ 7</button>
+          </div>
+          <div id="sat-checkout-feedback" class="feedback-msg hidden"></div>
+        </div>
+
+        <!-- Sunday Checkout -->
+        <div id="sun-checkout-section" class="hidden">
+          <div id="sun-unlocked-banner" class="banner banner-emerald hidden">
+            <div>
+              <strong>Chủ nhật Nghỉ ngơi trọn vẹn!</strong>
+              <div class="chunk-meta">Bạn đã xem lại phim và vượt qua 100% sổ lỗi tuần này.</div>
+            </div>
+          </div>
+
+          <div id="sun-locked-banner" class="banner banner-warn hidden">
+            <div>
+              <strong>Chưa mở khóa Chủ nhật nghỉ:</strong>
+              <span id="sun-locked-detail">Hãy hoàn thành toàn bộ các câu xy:zt còn lại bên dưới để hoàn tất tuần!</span>
+            </div>
+          </div>
+
+          <div id="sun-retest-quiz-list"></div>
+
+          <div id="sun-retest-controls" class="hidden">
+            <details class="checkout-details">
+              <summary>Ghi chú Chủ nhật</summary>
+              <textarea id="sun-checkout-notes" rows="2" aria-label="Ghi chú Chủ nhật"></textarea>
+            </details>
+            <div class="btn-row">
+              <button type="button" id="btn-save-sun-checkout" class="btn btn-primary">Lưu Kết quả Trả bài Chủ nhật</button>
+            </div>
+            <div id="sun-checkout-feedback" class="feedback-msg hidden"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: REVIEW AI & TUẦN ==================== -->
+    <section id="tab-review" class="tab-panel">
+      <!-- Sub-card 1: Cấu hình Gemini Skill Coach -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Cấu hình Gemini Skill Coach</h2>
+            <div class="card-desc">Mở nhanh trang chat Skill <strong>English Companion Coach</strong> của riêng bạn (không cần API key).</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="coach-gemini-url">Link Chat Gemini / Gem</label>
+            <input type="url" id="coach-gemini-url" placeholder="https://gemini.google.com/app">
+          </div>
+          <div class="form-group">
+            <label for="coach-skill-name">Tên Skill / Gem</label>
+            <input type="text" id="coach-skill-name" placeholder="English Companion Coach">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-save-coach-cfg" class="btn btn-primary btn-sm">Lưu cấu hình Coach</button>
+        </div>
+        <div id="coach-cfg-feedback" class="feedback-msg hidden"></div>
+
+        <details class="collapsible-card spacer-sm">
+          <summary>Xem &amp; Copy hướng dẫn tạo Skill 'English Companion Coach'</summary>
+          <div class="btn-row" style="margin-bottom: 6px;">
+            <button type="button" id="btn-copy-skill-instructions" class="btn btn-secondary btn-xs">Sao chép hướng dẫn Skill</button>
+            <span id="copy-skill-feedback" class="feedback-msg hidden" style="margin-top: 0;"></span>
+          </div>
+          <pre id="coach-skill-instructions-text" class="md-preview"></pre>
+        </details>
+      </div>
+
+      <!-- Sub-card 2: Tạo Prompt Review -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Tạo Prompt Review có mã chống nhầm</h2>
+            <div class="card-desc">Mỗi yêu cầu tạo một <code>request_id</code> duy nhất gắn với đúng tập phim hoặc đúng tuần học.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="review-prompt-type">Loại Review</label>
+            <select id="review-prompt-type">
+              <option value="episode_review">Review 1 tập phim (episode_review)</option>
+              <option value="weekly_review">Review tổng kết tuần (weekly_review)</option>
+            </select>
+          </div>
+          <div class="form-group" id="review-episode-select-wrap">
+            <label for="review-episode-select">Chọn tập phim</label>
+            <select id="review-episode-select"></select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-generate-review-request" class="btn btn-primary btn-sm">Tạo yêu cầu &amp; Prompt</button>
+          <button type="button" id="btn-copy-active-prompt" class="btn btn-secondary btn-sm">Sao chép Prompt</button>
+          <button type="button" id="btn-open-gemini-from-review" class="btn btn-info btn-sm">Mở Chat Gemini</button>
+          <button type="button" id="btn-fill-gemini-review" class="btn btn-secondary btn-sm">Mở &amp; điền Gemini</button>
+          <button type="button" id="btn-new-gemini-chat" class="btn btn-secondary btn-sm">Chat mới</button>
+        </div>
+        <div id="review-gen-feedback" class="feedback-msg hidden"></div>
+
+        <div id="active-review-meta" class="banner banner-info spacer-sm hidden">
+          <div>
+            <div>Request ID: <span class="mono-chip" id="active-req-id-display">--</span></div>
+            <div class="spacer-sm">Bối cảnh: <span class="mono-chip" id="active-req-target-display">--</span></div>
+          </div>
+          <span class="pill pill-info" id="active-req-status-pill">PENDING</span>
+        </div>
+
+        <div class="form-group spacer-sm">
+          <label for="review-prompt-preview">Nội dung Prompt gửi cho Gemini</label>
+          <textarea id="review-prompt-preview" class="mono-textarea" readonly placeholder="Bấm 'Tạo yêu cầu &amp; Prompt' để sinh prompt sẵn sàng sao chép..."></textarea>
+        </div>
+      </div>
+
+      <!-- Sub-card 3: Nhập JSON Review từ Gemini -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Nhập JSON Review từ Gemini</h2>
+            <div class="card-desc">Dán nguyên khối JSON (hoặc cả đoạn ```json```) từ câu trả lời của Gemini, hoặc chọn file <code>.json</code>.</div>
+          </div>
+        </div>
+        <div class="banner banner-emerald" style="margin-bottom: 8px;">
+          <div>
+            <strong>Bảo vệ bối cảnh tự động:</strong> Extension kiểm tra khớp <code>request_id</code>, <code>response_type</code>, <code>episode_id</code>/<code>week_id</code>; chặn nhập lặp, chặn phản hồi cũ và không bao giờ ghi đè nhật ký học hay điểm Checkout.
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="import-review-textarea">Dán JSON từ Gemini</label>
+          <textarea id="import-review-textarea" class="mono-textarea" placeholder='{"response_type": "episode_review", "request_id": "req_...", ...}'></textarea>
+        </div>
+        <div class="form-group">
+          <label for="import-review-file">Hoặc tải file .json</label>
+          <input type="file" id="import-review-file" accept=".json,application/json">
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-import-review" class="btn btn-primary btn-sm">Nhập JSON Review</button>
+        </div>
+        <div id="import-review-feedback" class="feedback-msg hidden"></div>
+      </div>
+
+      <!-- Sub-card 4: Hiển thị Review đã nhập & Tóm tắt tuần -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. Bài Review đã lưu từ Coach</h2>
+            <div class="card-desc">Điểm mạnh, điểm cần cải thiện, từ vựng còn thiếu, IPA và mẹo đọc thuận mồm.</div>
+          </div>
+          <span class="pill pill-info" id="review-week-label">Tuần: --</span>
+        </div>
+        <div id="episode-reviews-display"></div>
+        <hr class="divider">
+        <div id="weekly-review-display"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tóm tắt tuần (Markdown) &amp; Sao lưu JSON</h2>
+            <div class="card-desc">Xuất nhanh tiến độ tuần hoặc sao lưu toàn bộ dữ liệu học cục bộ.</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom: 8px;">
+          <button type="button" id="btn-copy-weekly-md" class="btn btn-primary btn-sm">Copy Markdown</button>
+          <button type="button" id="btn-download-today-json" class="btn btn-secondary btn-sm">Tải log hôm nay</button>
+          <button type="button" id="btn-download-all-json" class="btn btn-secondary btn-sm">Xuất Backup JSON</button>
+        </div>
+        <div id="summary-feedback" class="feedback-msg hidden" style="margin-bottom: 6px;"></div>
+        <pre id="weekly-markdown-preview" class="md-preview">Đang tạo bản tóm tắt tuần...</pre>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SỔ LỖI & NOTE ==================== -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Sổ lỗi nghe xy:zt trong tuần</h2>
+            <div class="card-desc">Tổng hợp các mốc nghe khựng để ôn cuối tuần và tra nhanh YouGlish / Cambridge.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notes-search-input">Tìm kiếm trong Sổ lỗi &amp; Cụm hay</label>
+          <input type="text" id="notes-search-input" placeholder="Gõ mốc mm:ss, từ khóa, loại lỗi...">
+        </div>
+        <div id="error-log-container" class="error-row-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Sổ tay Cụm hay (Chill Notes)</h2>
+            <div class="card-desc">Tất cả cụm thuận mồm đã lưu trong quá trình xem phim.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tab-note-phrase">Thêm cụm mới</label>
+            <input type="text" id="tab-note-phrase" placeholder="VD: get the hang of it">
+          </div>
+          <div class="form-group">
+            <label for="tab-note-context">Ngữ cảnh / Mốc phim</label>
+            <input type="text" id="tab-note-context" placeholder="VD: Tập 2 • 14:20">
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button type="button" id="btn-tab-add-note" class="btn btn-primary btn-sm">Lưu cụm mới</button>
+        </div>
+        <div id="tab-note-feedback" class="feedback-msg hidden" style="margin-bottom: 8px;"></div>
+        <div id="all-notes-container" class="chunk-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CÀI ĐẶT & VÉ ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <section class="card" aria-labelledby="theme-title">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="theme-title">Màu giao diện</h2>
+            <p class="card-desc">Chọn bộ màu có sẵn hoặc phối riêng cho hồ sơ trình duyệt này.</p>
+          </div>
+        </div>
+        <form id="theme-form">
+          <div class="theme-preview" aria-hidden="true"><span>English Companion</span></div>
+          <div class="theme-fields">
+            <label for="theme-preset">Bộ màu
+              <select id="theme-preset">
+                <option value="default">Xanh ngọc mặc định</option>
+                <option value="ocean">Xanh đại dương</option>
+                <option value="lavender">Tím lavender</option>
+                <option value="peach">Cam đào</option>
+                <option value="custom">Tự phối màu</option>
+              </select>
+            </label>
+            <label for="theme-from">Màu đầu<input type="color" id="theme-from" value="#e9f5ee"></label>
+            <label for="theme-to">Màu cuối<input type="color" id="theme-to" value="#f6f9f7"></label>
+            <label for="theme-angle">Hướng gradient
+              <select id="theme-angle">
+                <option value="180">Dọc</option>
+                <option value="90">Ngang</option>
+                <option value="135">Chéo</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary btn-sm">Lưu màu</button>
+            <button type="button" id="theme-reset" class="btn btn-secondary btn-sm">Về mặc định</button>
+            <p id="theme-status" class="card-desc" role="status"></p>
+          </div>
+        </form>
+      </section>
+      <!-- Vé Bận -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Vé Bận trong tháng (EXCUSED_TICKET)</h2>
+            <div class="card-desc">Hạn mức tự động bằng số tuần trong tháng (4 hoặc 5 vé). Nhớ nhắn xin bạn đồng hành trước khi dùng vé.</div>
+          </div>
+          <span class="pill pill-warn" id="ticket-quota-badge">Vé tháng: 0 / 4</span>
+        </div>
+        <div class="form-group">
+          <label for="ticket-reason-input">Lý do dùng Vé Bận hôm nay (bắt buộc)</label>
+          <input type="text" id="ticket-reason-input" placeholder="VD: Thi học kỳ / Bận việc gia đình đã báo trước">
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-confirm-ticket" class="btn btn-warn">Xác nhận dùng Vé Bận hôm nay</button>
+        </div>
+        <div id="ticket-feedback" class="feedback-msg hidden"></div>
+      </div>
+
+      <!-- Nhập Plan cục bộ -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Kế hoạch học tập (Local Plan)</h2>
+            <div class="card-desc" id="settings-plan-info">Plan hiện tại: --</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="local-plan-file">Chọn file plan.json từ máy</label>
+          <input type="file" id="local-plan-file" accept=".json,application/json">
+        </div>
+        <div class="form-group">
+          <label for="local-plan-textarea">Hoặc dán JSON Plan</label>
+          <textarea id="local-plan-textarea" class="mono-textarea" placeholder='{"plan_version": "2026-W49-v2", ...}'></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-import-local-plan" class="btn btn-primary btn-sm">Nhập Plan cục bộ</button>
+        </div>
+        <div id="plan-import-feedback" class="feedback-msg hidden"></div>
+      </div>
+
+      <!-- Sao lưu & Đặt lại -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Dữ liệu cục bộ &amp; Sao lưu</h2>
+            <div class="card-desc">Mọi dữ liệu lưu 100% cục bộ trong trình duyệt, không gửi máy chủ ngoài.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-settings-export-backup" class="btn btn-secondary btn-sm">Xuất Backup JSON</button>
+          <button type="button" id="btn-reset-session" class="btn btn-warn btn-sm">Hủy phiên đang mở</button>
+          <button type="button" id="btn-reset-logs" class="btn btn-danger btn-sm">Xóa log cục bộ</button>
+        </div>
+        <div id="settings-reset-feedback" class="feedback-msg hidden"></div>
+        <hr class="divider">
+        <div class="chunk-meta" id="settings-device-info">Phiên bản: v2.0.0</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="episode-switch-dialog" id="change-episode-dialog" aria-labelledby="change-episode-title">
+    <form id="change-episode-form">
+      <h2 id="change-episode-title">Đổi tập đang học</h2>
+      <p>Tiến độ đã lưu của tập này sẽ được giữ lại.</p>
+      <label for="change-episode-reason">Lý do dừng sớm</label>
+      <textarea id="change-episode-reason" rows="2" required minlength="5" autofocus></textarea>
+      <p id="change-episode-error" class="feedback-msg hidden" role="status"></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="change-episode-cancel">Quay lại</button>
+        <button type="submit" class="btn btn-primary" id="change-episode-submit">Lưu và đổi tập</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

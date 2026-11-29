@@ -1,0 +1,145 @@
+/* Full-page dashboard. The compact side panel uses the shared styles. */
+.dashboard-body {
+  background: var(--theme-page, linear-gradient(180deg, #e9f5ee, #f6f9f7 460px));
+  font-size: 14px;
+}
+
+.dashboard-body .header-inner,
+.dashboard-body .container {
+  width: min(1160px, 100%);
+  max-width: none;
+  padding-inline: clamp(12px, 3vw, 34px);
+}
+
+.dashboard-body .app-header {
+  background: var(--theme-soft, #f9fcfa);
+  border-color: #d8e8df;
+}
+
+.dashboard-body .header-inner { padding-block: 14px 10px; }
+.dashboard-body .header-top { flex-wrap: wrap; gap: 10px; padding-bottom: 10px; }
+.dashboard-body .brand-icon { width: 32px; height: 32px; border-radius: 8px; }
+.dashboard-body .brand-title { color: var(--theme-action, #0c5941); font-size: 1.15rem; }
+.dashboard-body .header-pills { padding-bottom: 0; }
+
+.dashboard-body .nav-tabs {
+  width: min(100%, 620px);
+  padding: 4px;
+  gap: 3px;
+  border: 1px solid #d8e8df;
+  border-radius: 12px;
+  background: var(--theme-soft, #edf5f0);
+}
+
+.dashboard-body .tab-btn {
+  min-height: 38px;
+  padding: 5px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.dashboard-body .tab-btn.active { background: #fff; color: var(--theme-action, #105b42); box-shadow: var(--shadow-sm); }
+.dashboard-body .tab-btn:hover:not(.active) { background: #e0f1e7; color: #105b42; }
+.dashboard-body .tab-btn:focus-visible,
+.dashboard-body .btn:focus-visible,
+.dashboard-weekend:focus-visible {
+  outline: 2px solid #11664a;
+  outline-offset: 3px;
+}
+
+.dashboard-body .container { padding-top: clamp(15px, 3vw, 26px); }
+.dashboard-body .card {
+  padding: clamp(14px, 2.6vw, 24px);
+  margin-bottom: 14px;
+  border-color: #d8e8df;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.dashboard-body .card-title { color: #143c2d; font-size: 1.05rem; }
+.dashboard-body .episode-card { background: #fff; }
+.dashboard-body .episode-card .card-title { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.dashboard-body .episode-card .card-header { margin-bottom: 16px; }
+.dashboard-body .episode-card .card-header .btn-row { row-gap: 5px; }
+.dashboard-sources {
+  margin-bottom: 12px;
+}
+
+.dashboard-source {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 9px;
+  padding: clamp(12px, 2vw, 17px);
+  border: 1px solid #d8e8df;
+  border-radius: var(--radius-lg);
+}
+
+.dashboard-source h3 { font-size: 1.07rem; line-height: 1.3; }
+.dashboard-source .btn { min-height: 40px; margin-top: auto; }
+.dashboard-source-random {
+  background: var(--theme-feature, linear-gradient(130deg, #103e30, #126047));
+  color: #fff;
+  border-color: transparent;
+}
+.dashboard-source-random .btn-primary { background: #c6f4d7; color: #0e4934; }
+.dashboard-source-random .btn-primary:hover:not(:disabled) { background: #aef0c8; }
+.dashboard-source-random .btn:focus-visible { outline-color: #e2f9eb; }
+
+.theme-preview {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  margin-block: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(var(--theme-angle, 180deg), var(--theme-from, #e9f5ee), var(--theme-to, #f6f9f7));
+}
+.theme-preview span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--theme-action, #0c5941);
+  font-weight: 650;
+}
+.theme-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 143px), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.theme-fields label { display: grid; gap: 5px; min-width: 0; }
+.theme-fields input[type="color"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.theme-fields select { min-height: 40px; }
+#theme-status:empty { display: none; }
+
+.dashboard-body #episode-link-source {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #d8e8df;
+}
+
+.dashboard-study-column { min-width: 0; }
+.dashboard-weekend { scroll-margin-top: 132px; }
+
+@media (min-width: 900px) {
+  #tab-today.active:has(> .dashboard-weekend:not(.hidden)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 0.48fr);
+    align-items: start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-body .tab-btn { flex-direction: column; gap: 3px; font-size: 11.5px; }
+  .dashboard-sources { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dashboard-weekend { scroll-margin-top: 157px; }
+}
